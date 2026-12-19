@@ -489,11 +489,12 @@ def procesar_recuperar(request: Request, email: str = Form(...)):
             f"Hola,\n\nPara crear una contraseña nueva abre este enlace (vence en {RECUPERAR_MINUTOS} "
             f"minutos y sirve una vez):\n\n{enlace}\n\nAl cambiarla se cierran las sesiones abiertas; tu "
             "verificación en dos pasos sigue activa.\n\nSi no fuiste tú, ignora este correo: tu contraseña no cambia.",
-            "<p>Hola,</p><p>Para crear una contraseña nueva en <strong>Calidad de afiliaciones</strong>:</p>"
-            f'<p><a href="{html.escape(enlace)}" style="background:#F29111;color:#1a1a1a;padding:10px 18px;border-radius:6px;'
-            f'text-decoration:none">Crear contraseña nueva</a></p><p>El enlace vence en {RECUPERAR_MINUTOS} '
-            "minutos y sirve una sola vez. Al cambiarla se cierran las sesiones abiertas; tu verificación "
-            "en dos pasos sigue activa. Si no fuiste tú, ignora este correo.</p>",
+            correo.titulo("Crea una contraseña nueva")
+            + correo.parrafo("Hola,")
+            + correo.parrafo("Para crear una contraseña nueva en <strong>Calidad de afiliaciones</strong>:")
+            + correo.boton("Crear contraseña nueva", enlace)
+            + correo.parrafo(f"El enlace vence en {RECUPERAR_MINUTOS} minutos y sirve una sola vez. Al cambiarla se cierran las sesiones abiertas; tu verificación en dos pasos sigue activa.")
+            + correo.aviso("Si no fuiste tú, ignora este correo."),
         )
     return plantillas.TemplateResponse(request, "recuperar.html", {"exito": _RESPUESTA_RECUPERAR})
 
